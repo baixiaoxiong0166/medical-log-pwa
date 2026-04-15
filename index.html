@@ -1,0 +1,125 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e7490">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>医疗日志</title>
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>医疗日志</h1>
+      <p class="subtitle">离线可用的个人健康记录助手</p>
+    </div>
+    <button id="installBtn" class="ghost" hidden>安装应用</button>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <h2>新增记录</h2>
+      <form id="logForm">
+        <div class="grid">
+          <label>
+            记录类型
+            <select id="type" required>
+              <option value="symptom">症状</option>
+              <option value="medication">用药</option>
+              <option value="vitals">体征</option>
+              <option value="note">备注</option>
+            </select>
+          </label>
+
+          <label>
+            日期时间
+            <input id="datetime" type="datetime-local" required>
+          </label>
+
+          <label>
+            标题
+            <input id="title" type="text" maxlength="80" placeholder="例如：晨起头痛" required>
+          </label>
+
+          <label>
+            体温(°C)
+            <input id="temperature" type="number" step="0.1" min="30" max="45" placeholder="可选">
+          </label>
+
+          <label>
+            血压(mmHg)
+            <input id="bloodPressure" type="text" pattern="^\d{2,3}/\d{2,3}$" placeholder="例如 120/80">
+          </label>
+
+          <label>
+            心率(bpm)
+            <input id="heartRate" type="number" min="20" max="220" placeholder="可选">
+          </label>
+
+          <label>
+            药物名称
+            <input id="medicine" type="text" maxlength="60" placeholder="可选">
+          </label>
+
+          <label>
+            用药剂量
+            <input id="dosage" type="text" maxlength="40" placeholder="可选，例如 500mg">
+          </label>
+
+          <label class="full">
+            备注详情
+            <textarea id="notes" rows="4" maxlength="500" placeholder="描述症状变化、就诊建议、注意事项等"></textarea>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="submit">保存记录</button>
+          <button type="button" id="clearBtn" class="ghost">清空输入</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>历史记录</h2>
+        <div class="row-tools">
+          <select id="filterType">
+            <option value="all">全部类型</option>
+            <option value="symptom">症状</option>
+            <option value="medication">用药</option>
+            <option value="vitals">体征</option>
+            <option value="note">备注</option>
+          </select>
+          <input id="searchText" type="search" placeholder="搜索标题或备注">
+        </div>
+      </div>
+
+      <div class="actions spaced">
+        <button id="exportBtn" class="ghost" type="button">导出 JSON</button>
+        <label class="import-label" for="importInput">导入 JSON</label>
+        <input id="importInput" type="file" accept="application/json" hidden>
+      </div>
+
+      <ul id="logList" class="log-list"></ul>
+      <p id="emptyState" class="empty">暂无记录，先添加第一条吧。</p>
+    </section>
+  </main>
+
+  <template id="itemTemplate">
+    <li class="log-item">
+      <div class="item-top">
+        <span class="pill"></span>
+        <time></time>
+      </div>
+      <h3></h3>
+      <p class="metrics"></p>
+      <p class="item-notes"></p>
+      <button class="danger" type="button">删除</button>
+    </li>
+  </template>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
